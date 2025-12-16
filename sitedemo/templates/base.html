@@ -5,23 +5,40 @@
     <meta charset="UTF-8">
     <title>{% block title %}Mon site vitrine{% endblock %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+   
 
     {# Ici on peut charger un fichier CSS dans /static/ plus tard si on veut #}
     {# <link rel="stylesheet" href="{% static 'css/style.css' %}"> #}
 
     {# Styles simples intégrés pour l'exemple #}
     <style>
+    
         /* Reset très simple */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
+        .hero-section h2 {
+          font-style: italic;
+          animation: slideIn 1.5s ease-out;
+        }
+        @keyframes slideIn {
+          from {
+            opacity: 0;
+            transform: translateX(-50px);
+          }
+         to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
 
         body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            color: #1f2933;
-            background-color: #f5f7fa;
+            color: black;
+            background-color: pink;
             line-height: 1.6;
         }
 
@@ -32,8 +49,8 @@
 
         /* Layout */
         header {
-            background: white;
-            border-bottom: 1px solid #e5e7eb;
+            background: pink;
+            border-bottom: white;
             position: sticky;
             top: 0;
             z-index: 10;
@@ -57,27 +74,27 @@
             font-size: 1.25rem;
         }
 
+        /* NAV DESKTOP */
         .nav-links {
-            display: flex;
-            gap: 1.5rem;
-            font-size: 0.95rem;
+        display: flex;
+        gap: 1.5rem;
         }
 
-        .nav-links a {
-            padding-bottom: 0.1rem;
-            border-bottom: 2px solid transparent;
-        }
-
-        .nav-links a:hover {
-            border-bottom-color: #3b82f6;
+        /* BOUTON BURGER */
+        .burger {
+        display: none;
+        font-size: 28px;
+        background: none;
+        border: none;
+        cursor: pointer;
         }
 
         .btn-primary {
             display: inline-block;
             padding: 0.75rem 1.4rem;
             border-radius: 999px;
-            background: linear-gradient(135deg, #2563eb, #4f46e5);
-            color: white;
+            background: linear-gradient(135deg, #5f7399, #5f5f77);
+            color: black;
             font-weight: 500;
             font-size: 0.95rem;
             border: none;
@@ -98,8 +115,8 @@
         footer {
             margin-top: 3rem;
             padding: 2rem 0 1rem;
-            background: #111827;
-            color: #e5e7eb;
+            background: #e8eaec;
+            color:  black;
         }
 
         .footer-top {
@@ -109,7 +126,7 @@
             justify-content: space-between;
             align-items: flex-start;
             padding-bottom: 1.5rem;
-            border-bottom: 1px solid #374151;
+            border-bottom: 1px solid #d4dae2;
         }
 
         .footer-column h4 {
@@ -127,11 +144,11 @@
 
         .footer-links a {
             font-size: 0.9rem;
-            color: #9ca3af;
+            color: #242526;
         }
 
         .footer-links a:hover {
-            color: #ffffff;
+            color: #1e1d1d;
         }
 
         .social-icons {
@@ -149,12 +166,12 @@
             align-items: center;
             justify-content: center;
             font-size: 0.9rem;
-            color: #e5e7eb;
+            color: #1d1e1e;
         }
 
         .social-icon:hover {
-            background: #e5e7eb;
-            color: #111827;
+            background: #191a1a;
+            color: #f0f1f288;
         }
 
         .footer-bottom {
@@ -176,45 +193,66 @@
 
         .section-subtitle {
             font-size: 0.95rem;
-            color: #6b7280;
+            color: #262728;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
-            .nav {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.75rem;
-            }
+        
+        .nav {
+            flex-wrap: wrap; /* autorise retour à la ligne */
+        }
 
-            .nav-links {
-                flex-wrap: wrap;
-            }
 
-            .footer-top {
+        .burger {
+            display: block;
+        }
+
+        .nav-links {
+            order: 3;          /* force le menu en bas */
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            margin-top: 0.5rem;
+        }
+
+        .nav-links.show {
+            display: flex;
+        }
+
+        .footer-top {
                 flex-direction: column;
             }
         }
-    </style>
+ </style>
+
 </head>
+
 <body>
 
 <header>
-    <div class="container">
-        <nav class="nav">
-            <div class="logo">
-                <!-- Logo / Nom du site -->
-                MonSite<span style="color:#3b82f6;">Pro</span>
-            </div>
-            <div class="nav-links">
-                <!-- Rappel navigation header (liens vers les pages principales) -->
-                <a href="/">Accueil</a>
-                <a href="/nos-services/">Nos services</a>
-                <a href="/a-propos/">À propos</a>
-                <a href="/contact/">Contact</a>
-            </div>
-        </nav>
-    </div>
+  <div class="container">
+    <nav class="nav">
+
+      <div class="logo">
+        <span style="color:#3b82f6; font-style: italic;">
+          CONFIANCE ASSURANCE
+        </span>
+      </div>
+
+      <!-- MENU UNIQUE (desktop + mobile) -->
+      <div class="nav-links" id="navLinks">
+        <a href="/">Accueil</a>
+        <a href="/nos-assurances/">Nos assurances</a>
+        <a href="/a-propos/">À propos</a>
+        <a href="/contact/">Contact</a>
+      </div>
+
+      <!-- BOUTON BURGER -->
+      <button class="burger" onclick="toggleMenu()">☰</button>
+
+    </nav>
+  </div>
 </header>
 
 <main>
@@ -227,10 +265,10 @@
     <div class="container">
         <div class="footer-top">
             <div class="footer-column">
-                <h4>MonSitePro</h4>
-                <p style="font-size:0.9rem; color:#9ca3af;">
-                    Un exemple de site vitrine moderne avec Wagtail.
-                </p>
+            <h2 style="font-style: italic;">CONFIANCE ASSURANCE</h2>
+            <p style="font-size:0.9rem; color:#9ca3af,italic;;font-style: italic;">
+                   Couverture pour auto, habitation et santé
+            </p>
             </div>
 
             <div class="footer-column">
@@ -238,29 +276,46 @@
                 <ul class="footer-links">
                     <!-- Rappel navigation dans le footer -->
                     <li><a href="/">Accueil</a></li>
-                    <li><a href="/nos-services/">Nos services</a></li>
+                    <li><a href="/nos-assurances/">Nos assurances</a></li>
                     <li><a href="/a-propos/">À propos</a></li>
                     <li><a href="/contact/">Contact</a></li>
                 </ul>
             </div>
-
+            
             <div class="footer-column">
                 <h4>Suivez-nous</h4>
-                <p style="font-size:0.9rem; color:#9ca3af;">Retrouvez-nous sur les réseaux sociaux :</p>
+                <p style="font-size:0.9rem; color:#1a1b1c;">Retrouvez-nous sur les réseaux sociaux :</p>
                 <div class="social-icons">
                     <!-- Icônes sociales simples (texte pour l'exemple) -->
-                    <a href="#" class="social-icon" aria-label="Facebook">F</a>
-                    <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
-                    <a href="#" class="social-icon" aria-label="Instagram">IG</a>
+                     
+                     <a href="https://www.facebook.com/tonpage" target="_blank" aria-label="Facebook">
+                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook" style="width:24px; height:24px;">
+                        </a>
+                    <a href="https://www.linkedin.com/in/tonprofil" target="_blank" aria-label="LinkedIn">
+                    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn" style="width:24px; height:24px;">
+                    </a>
+                    <a href="https://www.instagram.com/tonprofil" target="_blank" aria-label="Instagram">
+                    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" style="width:24px; height:24px;">
+                    </a>
                 </div>
+                </div>
+
             </div>
         </div>
 
         <div class="footer-bottom">
-            &copy; {% now "Y" %} MonSitePro · Tous droits réservés.
+            &copy; {% now "Y" %} Confiance Assurance· Tous droits réservés.
         </div>
     </div>
 </footer>
 
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+  }
+</script>
+
 </body>
+
 </html>
